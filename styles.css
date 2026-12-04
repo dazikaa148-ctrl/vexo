@@ -246,6 +246,7 @@ p{ margin: 0; }
 
 /* ================= sections ================= */
 .section{ position: relative; z-index: 1; padding: clamp(72px, 8vw, 110px) 0; }
+section[id]{ scroll-margin-top: 96px; }
 .section-alt{
   background: linear-gradient(180deg, rgba(77,141,255,.04), transparent 30%);
   border-block: 1px solid rgba(255,255,255,.04);
