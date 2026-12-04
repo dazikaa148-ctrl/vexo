@@ -1,5 +1,5 @@
 /* =========================================================
-   SAKURA — interactions
+   VEXO — interactions
    ========================================================= */
 (() => {
   "use strict";
@@ -35,11 +35,11 @@
   /* ---------- language ---------- */
   const META = {
     ru: {
-      title: "SAKURA — приватный чит для Rust Devblog 240–282",
+      title: "VEXO — приватный чит для Rust Devblog 240–282",
       desc: "Приватный чит для Rust Devblog 240–282. Silent Aimbot, ESP, Spoofer. Статус UNDETECTED. Windows 10/11, Intel & AMD.",
     },
     en: {
-      title: "SAKURA — private cheat for Rust Devblog 240–282",
+      title: "VEXO — private cheat for Rust Devblog 240–282",
       desc: "Private Rust cheat for Devblog 240–282. Silent Aimbot, ESP, Spoofer. UNDETECTED. Windows 10/11, Intel & AMD.",
     },
   };
@@ -59,7 +59,7 @@
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", META[l].desc);
     try {
-      localStorage.setItem("sakura-lang", l);
+      localStorage.setItem("vexo-lang", l);
     } catch (e) {
       /* storage may be blocked — ignore */
     }
@@ -71,7 +71,7 @@
 
   let saved = "ru";
   try {
-    const stored = localStorage.getItem("sakura-lang");
+    const stored = localStorage.getItem("vexo-lang");
     if (stored === "en" || stored === "ru") saved = stored;
   } catch (e) {
     /* ignore */
