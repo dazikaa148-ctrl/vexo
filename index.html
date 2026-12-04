@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKURA вЂ” РїСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust Devblog 240вЂ“282</title>
+  <meta name="description" content="РџСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust Devblog 240вЂ“282. Silent Aimbot, ESP, Spoofer. РЎС‚Р°С‚СѓСЃ UNDETECTED. Windows 10/11, Intel & AMD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Cpath d='M16 5l2.7 7.3L26 9.6l-2 7.5 6.4 2.5-6.4 4.1 2.4 7.5-7.6-2.4L16 36l-2.7-7.2-7.6 2.4 2.4-7.5L1.7 19.6 8 17.1 6 9.6l7.3 2.7L16 5z' fill='%234d8dff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="SAKURA">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">SAKURA</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features" data-ru="Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё" data-en="Features">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a>
+        <a href="#pricing" data-ru="Р¦РµРЅС‹" data-en="Pricing">Р¦РµРЅС‹</a>
+        <a href="#faq" data-ru="FAQ" data-en="FAQ">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ru" class="active">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm btn-ghost nav-support" href="#support">
+          <span data-ru="РџРѕРґРґРµСЂР¶РєР°" data-en="Support">РџРѕРґРґРµСЂР¶РєР°</span>
+        </a>
+        <a class="btn btn-sm btn-primary" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">
+          <span data-ru="РљСѓРїРёС‚СЊ" data-en="Buy">РљСѓРїРёС‚СЊ</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" id="heroVideo">
+      <source src="hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="chip">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>UNDETECTED</span>
+          <span class="chip-sep" aria-hidden="true"></span>
+          <span class="dim">Devblog 240вЂ“282</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-ru="SAKURA вЂ”" data-en="SAKURA вЂ”">SAKURA вЂ”</span>
+          <span class="accent" data-ru="С‚РІРѕРё РїСЂР°РІРёР»Р°" data-en="your rules">С‚РІРѕРё РїСЂР°РІРёР»Р°</span>
+        </h1>
+
+        <p class="hero-sub" data-ru="РџСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust, РєРѕС‚РѕСЂС‹Р№ РЅРµ РјРµС€Р°РµС‚ РёРіСЂРµ: С‡РёСЃС‚С‹Р№ РёРЅС‚РµСЂС„РµР№СЃ, РјРѕС‰РЅС‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» Рё СЃС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ РЅР° Р»СЋР±РѕРј СЃРµСЂРІРµСЂРµ."
+           data-en="A private Rust cheat that stays out of your way: clean interface, powerful features and stability on any server.">
+          РџСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust, РєРѕС‚РѕСЂС‹Р№ РЅРµ РјРµС€Р°РµС‚ РёРіСЂРµ: С‡РёСЃС‚С‹Р№ РёРЅС‚РµСЂС„РµР№СЃ, РјРѕС‰РЅС‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» Рё СЃС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ РЅР° Р»СЋР±РѕРј СЃРµСЂРІРµСЂРµ.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">
+            <span data-ru="РљСѓРїРёС‚СЊ РґРѕСЃС‚СѓРї" data-en="Get access">РљСѓРїРёС‚СЊ РґРѕСЃС‚СѓРї</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#support" data-ru="РџРѕРґРґРµСЂР¶РєР°" data-en="Support">РџРѕРґРґРµСЂР¶РєР°</a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span data-ru="Windows 10 / 11 В· Intel Рё AMD В· 24/7 РїРѕРґРґРµСЂР¶РєР°" data-en="Windows 10 / 11 В· Intel &amp; AMD В· 24/7 support">Windows 10 / 11 В· Intel Рё AMD В· 24/7 РїРѕРґРґРµСЂР¶РєР°</span>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="card product">
+          <div class="product-top">
+            <span class="status"><span class="pulse-dot"></span><span data-ru="РЎС‚Р°С‚СѓСЃ: UNDETECTED" data-en="Status: UNDETECTED">РЎС‚Р°С‚СѓСЃ: UNDETECTED</span></span>
+            <span class="product-ver">v240вЂ“282</span>
+          </div>
+
+          <div class="product-price">
+            <small data-ru="РѕС‚" data-en="from">РѕС‚</small>
+            <b>150 в‚Ѕ</b>
+            <span class="product-usd">/ $2</span>
+          </div>
+
+          <ul class="product-list">
+            <li data-ru="Silent Aimbot Рё РїРѕР»РЅС‹Р№ ESP" data-en="Silent Aimbot and full ESP">Silent Aimbot Рё РїРѕР»РЅС‹Р№ ESP</li>
+            <li data-ru="Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ" data-en="Built-in HWID spoofer">Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ</li>
+            <li data-ru="РђРєС‚РёРІР°С†РёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РѕРїР»Р°С‚С‹" data-en="Activation right after payment">РђРєС‚РёРІР°С†РёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РѕРїР»Р°С‚С‹</li>
+          </ul>
+
+          <a class="btn btn-primary product-btn" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">
+            <span data-ru="РљСѓРїРёС‚СЊ РґРѕСЃС‚СѓРї" data-en="Get access">РљСѓРїРёС‚СЊ РґРѕСЃС‚СѓРї</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <a class="product-tg" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">
+            <span class="tg-ava">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3L18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L7.1 13.3 2.2 11.8c-1.1-.3-1.1-1.1.2-1.6L20.4 3.2c.9-.3 1.7.2 1.5 1.1z" fill="currentColor"/></svg>
+            </span>
+            <span class="tg-info">
+              <b>@Sakurazzi1</b>
+              <small data-ru="Telegram В· РїРѕРґРґРµСЂР¶РєР° Рё РїРѕРєСѓРїРєР°" data-en="Telegram В· support &amp; purchase">Telegram В· РїРѕРґРґРµСЂР¶РєР° Рё РїРѕРєСѓРїРєР°</small>
+            </span>
+            <span class="tg-go" aria-hidden="true">в†’</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap hero-stats">
+      <div class="stat">
+        <b>240вЂ“282</b>
+        <span data-ru="РєР»РёРµРЅС‚С‹ Devblog" data-en="Devblog clients">РєР»РёРµРЅС‚С‹ Devblog</span>
+      </div>
+      <div class="stat">
+        <b>4</b>
+        <span data-ru="РјРѕРґСѓР»СЏ РІ РєРѕРјРїР»РµРєС‚Рµ" data-en="modules included">РјРѕРґСѓР»СЏ РІ РєРѕРјРїР»РµРєС‚Рµ</span>
+      </div>
+      <div class="stat">
+        <b>24/7</b>
+        <span data-ru="РїРѕРґРґРµСЂР¶РєР° РІ Telegram" data-en="Telegram support">РїРѕРґРґРµСЂР¶РєР° РІ Telegram</span>
+      </div>
+      <div class="stat">
+        <b>150 в‚Ѕ</b>
+        <span data-ru="СЃС‚Р°СЂС‚РѕРІР°СЏ С†РµРЅР°" data-en="starting price">СЃС‚Р°СЂС‚РѕРІР°СЏ С†РµРЅР°</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-ru="РџРѕС‡РµРјСѓ SAKURA?" data-en="Why SAKURA?">РџРѕС‡РµРјСѓ SAKURA?</span>
+        <h2><span data-ru="РњС‹ РґР°С‘Рј С‚РѕР»СЊРєРѕ" data-en="We only ship">РњС‹ РґР°С‘Рј С‚РѕР»СЊРєРѕ</span> <span class="dim" data-ru="С‚Рѕ, С‡С‚Рѕ СЂР°Р±РѕС‚Р°РµС‚." data-en="what works.">С‚Рѕ, С‡С‚Рѕ СЂР°Р±РѕС‚Р°РµС‚.</span></h2>
+        <p data-ru="РџСЂРѕРґСѓРјР°РЅРЅС‹Р№ РґРёР·Р°Р№РЅ, Р±РѕРіР°С‚С‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» Рё СЃС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ, РєРѕС‚РѕСЂРѕР№ РЅРµС‚ Сѓ РґСЂСѓРіРёС…." data-en="Thoughtful design, rich features and stability others don't have.">РџСЂРѕРґСѓРјР°РЅРЅС‹Р№ РґРёР·Р°Р№РЅ, Р±РѕРіР°С‚С‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» Рё СЃС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ, РєРѕС‚РѕСЂРѕР№ РЅРµС‚ Сѓ РґСЂСѓРіРёС….</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="card why reveal">
+          <h3 data-ru="РЎС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ" data-en="Stability">РЎС‚Р°Р±РёР»СЊРЅРѕСЃС‚СЊ</h3>
+          <p data-ru="Р Р°Р±РѕС‚Р°РµС‚ РЅР° Windows 10 Рё 11, Intel Рё AMD. Р‘РµР· РІС‹Р»РµС‚РѕРІ Рё Р·Р°РІРёСЃР°РЅРёР№ РЅР° Р»СЋР±РѕРј РїСЂРѕС„РёР»Рµ СЃРµСЂРІРµСЂР°." data-en="Runs on Windows 10 and 11, Intel and AMD. No crashes or hangs on any server profile.">Р Р°Р±РѕС‚Р°РµС‚ РЅР° Windows 10 Рё 11, Intel Рё AMD. Р‘РµР· РІС‹Р»РµС‚РѕРІ Рё Р·Р°РІРёСЃР°РЅРёР№ РЅР° Р»СЋР±РѕРј РїСЂРѕС„РёР»Рµ СЃРµСЂРІРµСЂР°.</p>
+        </article>
+        <article class="card why reveal">
+          <h3 data-ru="Р’РёР·СѓР°Р»С‹ Рё РєРѕРјР±Р°С‚" data-en="Visuals &amp; combat">Р’РёР·СѓР°Р»С‹ Рё РєРѕРјР±Р°С‚</h3>
+          <p data-ru="РџРѕР»РЅС‹Р№ ESP Рё Silent Aimbot СЃ FOV, Smooth Рё Prediction. Р’СЃС‘ РІРёРґРЅРѕ, РІСЃС‘ РїРѕРґ РєРѕРЅС‚СЂРѕР»РµРј." data-en="Full ESP and Silent Aimbot with FOV, Smooth and Prediction. Everything visible, everything under control.">РџРѕР»РЅС‹Р№ ESP Рё Silent Aimbot СЃ FOV, Smooth Рё Prediction. Р’СЃС‘ РІРёРґРЅРѕ, РІСЃС‘ РїРѕРґ РєРѕРЅС‚СЂРѕР»РµРј.</p>
+        </article>
+        <article class="card why reveal">
+          <h3 data-ru="РћРїС‚РёРјРёР·Р°С†РёСЏ" data-en="Optimization">РћРїС‚РёРјРёР·Р°С†РёСЏ</h3>
+          <p data-ru="РќРёРєР°РєРёС… РїСЂРѕСЃР°РґРѕРє РїРѕ FPS: РєР»РёРµРЅС‚ РЅРµ РјРµС€Р°РµС‚ РёРіСЂРµ Рё РЅРµ РЅР°РіСЂСѓР¶Р°РµС‚ СЃРёСЃС‚РµРјСѓ." data-en="No FPS drops: the client doesn't get in the way of the game or load your system.">РќРёРєР°РєРёС… РїСЂРѕСЃР°РґРѕРє РїРѕ FPS: РєР»РёРµРЅС‚ РЅРµ РјРµС€Р°РµС‚ РёРіСЂРµ Рё РЅРµ РЅР°РіСЂСѓР¶Р°РµС‚ СЃРёСЃС‚РµРјСѓ.</p>
+        </article>
+        <article class="card why reveal">
+          <h3 data-ru="Р—Р°С‰РёС‚Р°" data-en="Protection">Р—Р°С‰РёС‚Р°</h3>
+          <p data-ru="Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ Рё С‡РёСЃС‚РєР° СЂРµРµСЃС‚СЂР°. Spoofer СЂР°Р±РѕС‚Р°РµС‚ Р±РµР· РїРµСЂРµР·Р°РіСЂСѓР·РєРё." data-en="Built-in HWID spoofer and registry cleaner. The spoofer works without a reboot.">Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ Рё С‡РёСЃС‚РєР° СЂРµРµСЃС‚СЂР°. Spoofer СЂР°Р±РѕС‚Р°РµС‚ Р±РµР· РїРµСЂРµР·Р°РіСЂСѓР·РєРё.</p>
+        </article>
+        <article class="card why reveal">
+          <h3 data-ru="РџРѕРґРґРµСЂР¶РєР° 24/7" data-en="24/7 support">РџРѕРґРґРµСЂР¶РєР° 24/7</h3>
+          <p data-ru="РћС‚РІРµС‡Р°РµРј РІ Telegram РІ Р»СЋР±РѕРµ РІСЂРµРјСЏ. РџРѕСЃР»Рµ РѕРїР»Р°С‚С‹ РєР»СЋС‡ РїСЂРёС…РѕРґРёС‚ СЃСЂР°Р·Сѓ вЂ” РѕСЃС‚Р°Р»РѕСЃСЊ Р°РєС‚РёРІРёСЂРѕРІР°С‚СЊ." data-en="We reply on Telegram at any time. The key arrives right after payment вЂ” just activate it.">РћС‚РІРµС‡Р°РµРј РІ Telegram РІ Р»СЋР±РѕРµ РІСЂРµРјСЏ. РџРѕСЃР»Рµ РѕРїР»Р°С‚С‹ РєР»СЋС‡ РїСЂРёС…РѕРґРёС‚ СЃСЂР°Р·Сѓ вЂ” РѕСЃС‚Р°Р»РѕСЃСЊ Р°РєС‚РёРІРёСЂРѕРІР°С‚СЊ.</p>
+        </article>
+        <article class="card why reveal">
+          <h3 data-ru="Р§Р°СЃС‚С‹Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ" data-en="Frequent updates">Р§Р°СЃС‚С‹Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ</h3>
+          <p data-ru="РћР±РЅРѕРІР»СЏРµРјСЃСЏ РїРѕРґ Р°РєС‚СѓР°Р»СЊРЅС‹Рµ Devblog-РєР»РёРµРЅС‚С‹ РІ РґРµРЅСЊ РІС‹С…РѕРґР°, Р° РЅРµ С‡РµСЂРµР· РјРµСЃСЏС†." data-en="We update for current Devblog clients on release day, not a month later.">РћР±РЅРѕРІР»СЏРµРјСЃСЏ РїРѕРґ Р°РєС‚СѓР°Р»СЊРЅС‹Рµ Devblog-РєР»РёРµРЅС‚С‹ РІ РґРµРЅСЊ РІС‹С…РѕРґР°, Р° РЅРµ С‡РµСЂРµР· РјРµСЃСЏС†.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section section-alt" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-ru="Р¤СѓРЅРєС†РёРѕРЅР°Р»" data-en="Features">Р¤СѓРЅРєС†РёРѕРЅР°Р»</span>
+        <h2><span data-ru="Р’СЃС‘, С‡С‚Рѕ РЅСѓР¶РЅРѕ." data-en="Everything you need.">Р’СЃС‘, С‡С‚Рѕ РЅСѓР¶РЅРѕ.</span> <span class="dim" data-ru="РќРёС‡РµРіРѕ Р»РёС€РЅРµРіРѕ." data-en="Nothing extra.">РќРёС‡РµРіРѕ Р»РёС€РЅРµРіРѕ.</span></h2>
+      </div>
+
+      <div class="features">
+        <article class="card feature reveal">
+          <header>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Aimbot</h3>
+          </header>
+          <ul class="list">
+            <li>Silent / Memory</li>
+            <li>FOV &amp; Smooth</li>
+            <li>Prediction</li>
+            <li data-ru="РќР°СЃС‚СЂРѕР№РєР° РєРѕСЃС‚РµР№" data-en="Bone selection">РќР°СЃС‚СЂРѕР№РєР° РєРѕСЃС‚РµР№</li>
+          </ul>
+        </article>
+
+        <article class="card feature reveal">
+          <header>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 8V5.5A2.5 2.5 0 015.5 3H8M16 3h2.5A2.5 2.5 0 0121 5.5V8M21 16v2.5a2.5 2.5 0 01-2.5 2.5H16M8 21H5.5A2.5 2.5 0 013 18.5V16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 16.5c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>ESP</h3>
+          </header>
+          <ul class="list">
+            <li>Players &amp; Box</li>
+            <li>Skeleton &amp; Health</li>
+            <li>Chams &amp; Distance</li>
+            <li>Active Weapon &amp; Scientists</li>
+          </ul>
+        </article>
+
+        <article class="card feature reveal">
+          <header>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5V9.2c0-.8.4-1.5 1.1-1.9l6-3.2c.6-.3 1.2-.3 1.8 0l6 3.2c.7.4 1.1 1.1 1.1 1.9v8.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 20h18M7.5 12.5h9M7.5 16h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Misc</h3>
+          </header>
+          <ul class="list">
+            <li>No Recoil &amp; No Spread</li>
+            <li>SpiderMan</li>
+            <li>DebugCamera</li>
+            <li>Always Day &amp; Configs</li>
+          </ul>
+        </article>
+
+        <article class="card feature reveal">
+          <header>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.9-7 9.8-4.1-1.9-7-5.5-7-9.8V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Spoofer</h3>
+          </header>
+          <ul class="list">
+            <li data-ru="Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ" data-en="Built-in HWID spoofer">Р’СЃС‚СЂРѕРµРЅРЅС‹Р№ HWID-СЃРїСѓС„РµСЂ</li>
+            <li data-ru="РћС‡РёСЃС‚РєР° СЂРµРµСЃС‚СЂР°" data-en="Registry cleaner">РћС‡РёСЃС‚РєР° СЂРµРµСЃС‚СЂР°</li>
+            <li data-ru="Р Р°Р±РѕС‚Р°РµС‚ Р±РµР· РїРµСЂРµР·Р°РіСЂСѓР·РєРё" data-en="Works without reboot">Р Р°Р±РѕС‚Р°РµС‚ Р±РµР· РїРµСЂРµР·Р°РіСЂСѓР·РєРё</li>
+            <li data-ru="РџРѕРґРґРµСЂР¶РєР° Intel Рё AMD" data-en="Intel &amp; AMD support">РџРѕРґРґРµСЂР¶РєР° Intel Рё AMD</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-ru="РўР°СЂРёС„С‹" data-en="Pricing">РўР°СЂРёС„С‹</span>
+        <h2><span data-ru="Р’С‹Р±РµСЂРёС‚Рµ СЃРІРѕР№" data-en="Pick your">Р’С‹Р±РµСЂРёС‚Рµ СЃРІРѕР№</span> <span class="dim" data-ru="РїСЂРѕРґСѓРєС‚" data-en="product">РїСЂРѕРґСѓРєС‚</span></h2>
+        <p data-ru="РћРїР»Р°С‚Р° РІ СЂСѓР±Р»СЏС… РёР»Рё РґРѕР»Р»Р°СЂР°С…. РђРєС‚РёРІР°С†РёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ." data-en="Pay in RUB or USD. Activation right after confirmation.">РћРїР»Р°С‚Р° РІ СЂСѓР±Р»СЏС… РёР»Рё РґРѕР»Р»Р°СЂР°С…. РђРєС‚РёРІР°С†РёСЏ СЃСЂР°Р·Сѓ РїРѕСЃР»Рµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ.</p>
+      </div>
+
+      <div class="pricing">
+        <article class="card price reveal">
+          <header>
+            <h3 data-ru="1 РґРµРЅСЊ" data-en="1 day">1 РґРµРЅСЊ</h3>
+            <span class="price-tag" data-ru="РџРѕРїСЂРѕР±РѕРІР°С‚СЊ" data-en="Try it">РџРѕРїСЂРѕР±РѕРІР°С‚СЊ</span>
+          </header>
+          <div class="price-value"><span class="now">150 в‚Ѕ</span><span class="old">200 в‚Ѕ</span></div>
+          <div class="price-usd">$2 <s>$2.5</s></div>
+          <a class="btn btn-ghost" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener" data-ru="РљСѓРїРёС‚СЊ" data-en="Buy">РљСѓРїРёС‚СЊ</a>
+        </article>
+
+        <article class="card price reveal">
+          <header>
+            <h3 data-ru="7 РґРЅРµР№" data-en="7 days">7 РґРЅРµР№</h3>
+            <span class="price-tag" data-ru="РќРµРґРµР»СЏ" data-en="A week">РќРµРґРµР»СЏ</span>
+          </header>
+          <div class="price-value"><span class="now">350 в‚Ѕ</span><span class="old">450 в‚Ѕ</span></div>
+          <div class="price-usd">$4.5 <s>$5.5</s></div>
+          <a class="btn btn-ghost" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener" data-ru="РљСѓРїРёС‚СЊ" data-en="Buy">РљСѓРїРёС‚СЊ</a>
+        </article>
+
+        <article class="card price price-hot reveal">
+          <span class="hot-badge" data-ru="РџРѕРїСѓР»СЏСЂРЅС‹Р№" data-en="Popular">РџРѕРїСѓР»СЏСЂРЅС‹Р№</span>
+          <header>
+            <h3 data-ru="30 РґРЅРµР№" data-en="30 days">30 РґРЅРµР№</h3>
+            <span class="price-tag" data-ru="РћРїС‚РёРјР°Р»СЊРЅРѕ" data-en="Best value">РћРїС‚РёРјР°Р»СЊРЅРѕ</span>
+          </header>
+          <div class="price-value"><span class="now">560 в‚Ѕ</span><span class="old">750 в‚Ѕ</span></div>
+          <div class="price-usd">$7 <s>$9</s></div>
+          <a class="btn btn-primary" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener" data-ru="РљСѓРїРёС‚СЊ" data-en="Buy">РљСѓРїРёС‚СЊ</a>
+        </article>
+
+        <article class="card price reveal">
+          <header>
+            <h3>Lifetime</h3>
+            <span class="price-tag" data-ru="РќР°РІСЃРµРіРґР°" data-en="Forever">РќР°РІСЃРµРіРґР°</span>
+          </header>
+          <div class="price-value"><span class="now">950 в‚Ѕ</span><span class="old">1250 в‚Ѕ</span></div>
+          <div class="price-usd">$12 <s>$15</s></div>
+          <a class="btn btn-ghost" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener" data-ru="РљСѓРїРёС‚СЊ" data-en="Buy">РљСѓРїРёС‚СЊ</a>
+        </article>
+      </div>
+
+      <p class="pricing-note reveal" data-ru="РќСѓР¶РЅР° РїРѕРјРѕС‰СЊ СЃ РІС‹Р±РѕСЂРѕРј? РќР°РїРёС€Рё РІ Telegram вЂ” РїРѕРґСЃРєР°Р¶РµРј РїРѕРґ С‚РІРѕР№ РєР»РёРµРЅС‚." data-en="Need help choosing? Message us on Telegram вЂ” we'll match it to your client.">РќСѓР¶РЅР° РїРѕРјРѕС‰СЊ СЃ РІС‹Р±РѕСЂРѕРј? РќР°РїРёС€Рё РІ Telegram вЂ” РїРѕРґСЃРєР°Р¶РµРј РїРѕРґ С‚РІРѕР№ РєР»РёРµРЅС‚.</p>
+    </div>
+  </section>
+
+  <!-- ================= SUPPORT / CTA ================= -->
+  <section class="section section-alt" id="support">
+    <div class="wrap">
+      <div class="card cta reveal">
+        <div class="cta-copy">
+          <span class="eyebrow" data-ru="РњС‹ РЅР° СЃРІСЏР·Рё" data-en="We're here">РњС‹ РЅР° СЃРІСЏР·Рё</span>
+          <h2 data-ru="Р“РѕС‚РѕРІ РґРёРєС‚РѕРІР°С‚СЊ СЃРІРѕРё РїСЂР°РІРёР»Р°?" data-en="Ready to set your own rules?">Р“РѕС‚РѕРІ РґРёРєС‚РѕРІР°С‚СЊ СЃРІРѕРё РїСЂР°РІРёР»Р°?</h2>
+          <p data-ru="РќР°РїРёС€Рё РІ Telegram вЂ” РѕС‚РІРµС‚РёРј, РїРѕРґР±РµСЂС‘Рј С‚Р°СЂРёС„ Рё Р°РєС‚РёРІРёСЂСѓРµРј РґРѕСЃС‚СѓРї. РџРѕРґРґРµСЂР¶РєР° 24/7." data-en="Message us on Telegram вЂ” we'll reply, match a plan and activate access. Support 24/7.">РќР°РїРёС€Рё РІ Telegram вЂ” РѕС‚РІРµС‚РёРј, РїРѕРґР±РµСЂС‘Рј С‚Р°СЂРёС„ Рё Р°РєС‚РёРІРёСЂСѓРµРј РґРѕСЃС‚СѓРї. РџРѕРґРґРµСЂР¶РєР° 24/7.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3L18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L7.1 13.3 2.2 11.8c-1.1-.3-1.1-1.1.2-1.6L20.4 3.2c.9-.3 1.7.2 1.5 1.1z" fill="currentColor"/></svg>
+            @Sakurazzi1
+          </a>
+          <span class="cta-note" data-ru="РћС‚РІРµС‡Р°РµРј РІ С‚РµС‡РµРЅРёРµ РЅРµСЃРєРѕР»СЊРєРёС… РјРёРЅСѓС‚" data-en="We reply within minutes">РћС‚РІРµС‡Р°РµРј РІ С‚РµС‡РµРЅРёРµ РЅРµСЃРєРѕР»СЊРєРёС… РјРёРЅСѓС‚</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 data-ru="Р§Р°СЃС‚С‹Рµ РІРѕРїСЂРѕСЃС‹" data-en="Common questions">Р§Р°СЃС‚С‹Рµ РІРѕРїСЂРѕСЃС‹</h2>
+      </div>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary><span data-ru="Р§С‚Рѕ С‚Р°РєРѕРµ Devblog?" data-en="What is Devblog?">Р§С‚Рѕ С‚Р°РєРѕРµ Devblog?</span><i></i></summary>
+          <p data-ru="Р­С‚Рѕ С‚РµСЃС‚РѕРІС‹Рµ РєР»РёРµРЅС‚С‹ Rust, РЅР° РєРѕС‚РѕСЂС‹С… РѕР±РєР°С‚С‹РІР°СЋС‚ РѕР±РЅРѕРІР»РµРЅРёСЏ. РќР°С€ С‡РёС‚ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РІРµСЂСЃРёРё 240вЂ“282." data-en="Rust test clients used to preview updates. Our cheat supports builds 240вЂ“282.">Р­С‚Рѕ С‚РµСЃС‚РѕРІС‹Рµ РєР»РёРµРЅС‚С‹ Rust, РЅР° РєРѕС‚РѕСЂС‹С… РѕР±РєР°С‚С‹РІР°СЋС‚ РѕР±РЅРѕРІР»РµРЅРёСЏ. РќР°С€ С‡РёС‚ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РІРµСЂСЃРёРё 240вЂ“282.</p>
+        </details>
+        <details class="reveal">
+          <summary><span data-ru="Р­С‚Рѕ Р±РµР·РѕРїР°СЃРЅРѕ?" data-en="Is it safe?">Р­С‚Рѕ Р±РµР·РѕРїР°СЃРЅРѕ?</span><i></i></summary>
+          <p data-ru="РљР»РёРµРЅС‚ РІ СЃС‚Р°С‚СѓСЃРµ UNDETECTED, СЃРїСѓС„РµСЂ РІСЃС‚СЂРѕРµРЅ. РќРѕ Р»СЋР±РѕР№ СЃС‚РѕСЂРѕРЅРЅРёР№ СЃРѕС„С‚ вЂ” РІСЃРµРіРґР° СЂРёСЃРє: РёРіСЂР°Р№ СЃ СѓРјРѕРј Рё РЅРµ РёСЃРїРѕР»СЊР·СѓР№ РѕСЃРЅРѕРІРЅСѓСЋ СѓС‡С‘С‚РєСѓ." data-en="The client is UNDETECTED and the spoofer is built in. Still, any third-party software carries risk вЂ” play smart and avoid your main account.">РљР»РёРµРЅС‚ РІ СЃС‚Р°С‚СѓСЃРµ UNDETECTED, СЃРїСѓС„РµСЂ РІСЃС‚СЂРѕРµРЅ. РќРѕ Р»СЋР±РѕР№ СЃС‚РѕСЂРѕРЅРЅРёР№ СЃРѕС„С‚ вЂ” РІСЃРµРіРґР° СЂРёСЃРє: РёРіСЂР°Р№ СЃ СѓРјРѕРј Рё РЅРµ РёСЃРїРѕР»СЊР·СѓР№ РѕСЃРЅРѕРІРЅСѓСЋ СѓС‡С‘С‚РєСѓ.</p>
+        </details>
+        <details class="reveal">
+          <summary><span data-ru="РљР°РєРёРµ СЃРёСЃС‚РµРјС‹ РїРѕРґРґРµСЂР¶РёРІР°СЋС‚СЃСЏ?" data-en="Which systems are supported?">РљР°РєРёРµ СЃРёСЃС‚РµРјС‹ РїРѕРґРґРµСЂР¶РёРІР°СЋС‚СЃСЏ?</span><i></i></summary>
+          <p data-ru="Windows 10 Рё 11, РїСЂРѕС†РµСЃСЃРѕСЂС‹ Intel Рё AMD. РџРѕРґРґРµСЂР¶РєР° РІ Telegram вЂ” 24/7." data-en="Windows 10 and 11, Intel and AMD CPUs. Telegram support is available 24/7.">Windows 10 Рё 11, РїСЂРѕС†РµСЃСЃРѕСЂС‹ Intel Рё AMD. РџРѕРґРґРµСЂР¶РєР° РІ Telegram вЂ” 24/7.</p>
+        </details>
+        <details class="reveal">
+          <summary><span data-ru="РљР°Рє РїСЂРѕС…РѕРґРёС‚ Р°РєС‚РёРІР°С†РёСЏ?" data-en="How does activation work?">РљР°Рє РїСЂРѕС…РѕРґРёС‚ Р°РєС‚РёРІР°С†РёСЏ?</span><i></i></summary>
+          <p data-ru="РџРѕСЃР»Рµ РѕРїР»Р°С‚С‹ С‚С‹ РїРѕР»СѓС‡Р°РµС€СЊ РєР»СЋС‡ Рё Р»РѕР°РґРµСЂ. Р—Р°РїСѓСЃРєР°РµС€СЊ, РІРІРѕРґРёС€СЊ РєР»СЋС‡ вЂ” Рё Р·Р°С…РѕРґРёС€СЊ РІ РёРіСЂСѓ." data-en="After payment you get a key and the loader. Run it, enter the key and launch the game.">РџРѕСЃР»Рµ РѕРїР»Р°С‚С‹ С‚С‹ РїРѕР»СѓС‡Р°РµС€СЊ РєР»СЋС‡ Рё Р»РѕР°РґРµСЂ. Р—Р°РїСѓСЃРєР°РµС€СЊ, РІРІРѕРґРёС€СЊ РєР»СЋС‡ вЂ” Рё Р·Р°С…РѕРґРёС€СЊ РІ РёРіСЂСѓ.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">SAKURA</span>
+        </a>
+        <p data-ru="РџСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust Devblog 240вЂ“282." data-en="Private cheat for Rust Devblog 240вЂ“282.">РџСЂРёРІР°С‚РЅС‹Р№ С‡РёС‚ РґР»СЏ Rust Devblog 240вЂ“282.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features" data-ru="Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё" data-en="Features">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a>
+        <a href="#pricing" data-ru="Р¦РµРЅС‹" data-en="Pricing">Р¦РµРЅС‹</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/Sakurazzi1" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>В© <span id="year">2026</span> SAKURA</span>
+      <span data-ru="РќРµ СЃРІСЏР·Р°РЅ СЃ Facepunch Studios. РСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ СЃС‚РѕСЂРѕРЅРЅРµРіРѕ РџРћ РјРѕР¶РµС‚ РЅР°СЂСѓС€Р°С‚СЊ РїСЂР°РІРёР»Р° РёРіСЂС‹." data-en="Not affiliated with Facepunch Studios. Third-party software may violate the game's rules.">РќРµ СЃРІСЏР·Р°РЅ СЃ Facepunch Studios. РСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ СЃС‚РѕСЂРѕРЅРЅРµРіРѕ РџРћ РјРѕР¶РµС‚ РЅР°СЂСѓС€Р°С‚СЊ РїСЂР°РІРёР»Р° РёРіСЂС‹.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
