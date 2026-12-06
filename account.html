@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXO — личный кабинет</title>
+  <meta name="description" content="Проверка и активация ключа VEXO: срок действия, тариф и статус доступа." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Cpath d='M16 5l2.7 7.3L26 9.6l-2 7.5 6.4 2.5-6.4 4.1 2.4 7.5-7.6-2.4L16 36l-2.7-7.2-7.6 2.4 2.4-7.5L1.7 19.6 8 17.1 6 9.6l7.3 2.7L16 5z' fill='%234d8dff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="VEXO">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">VEXO</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
+        <a href="index.html#pricing" data-ru="Цены" data-en="Pricing">Цены</a>
+        <a href="index.html#faq" data-ru="FAQ" data-en="FAQ">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ru" class="active">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm btn-primary" href="https://t.me/Yamolte" target="_blank" rel="noopener">
+          <span data-ru="Поддержка" data-en="Support">Поддержка</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <div class="wrap">
+      <section class="account-head">
+        <span class="eyebrow" data-ru="Личный кабинет" data-en="Account">Личный кабинет</span>
+        <h1>
+          <span data-ru="Проверь свой" data-en="Check your">Проверь свой</span>
+          <span class="accent" data-ru="ключ" data-en="key">ключ</span>
+        </h1>
+        <p data-ru="Вставь ключ, который выдал менеджер — покажем тариф, срок действия и статус доступа."
+           data-en="Paste the key you received from the manager — we'll show the plan, expiry and access status.">
+          Вставь ключ, который выдал менеджер — покажем тариф, срок действия и статус доступа.
+        </p>
+      </section>
+
+      <section class="card account-card">
+        <form class="key-form" id="keyForm" autocomplete="off">
+          <label class="key-label" for="keyInput" data-ru="Ключ доступа" data-en="Access key">Ключ доступа</label>
+          <div class="key-row">
+            <input
+              id="keyInput"
+              class="key-input"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              autocapitalize="characters"
+              placeholder="VEXO-XXXXX-XXXXX-XXXXX-XXXX-XXXXX"
+              aria-describedby="keyHelp"
+            />
+            <button class="btn btn-primary" type="submit" id="checkBtn">
+              <span data-ru="Проверить" data-en="Check">Проверить</span>
+            </button>
+          </div>
+          <p class="key-help" id="keyHelp" data-ru="Ключ выглядит так: VEXO-ABCDE-FGHIJ-KLMNO-PQRS-TUVWX"
+             data-en="A key looks like this: VEXO-ABCDE-FGHIJ-KLMNO-PQRS-TUVWX">Ключ выглядит так: VEXO-ABCDE-FGHIJ-KLMNO-PQRS-TUVWX</p>
+        </form>
+
+        <div class="status-box" id="statusBox" role="status" aria-live="polite" hidden></div>
+
+        <div class="result" id="result" hidden>
+          <div class="result-top">
+            <span class="result-chip" id="resultChip">ACTIVE</span>
+            <button type="button" class="link-btn" id="forgetBtn" data-ru="Забыть ключ" data-en="Forget key">Забыть ключ</button>
+          </div>
+          <div class="result-plan" id="resultPlan">30 дней</div>
+          <dl class="result-grid">
+            <div>
+              <dt data-ru="Действует до" data-en="Valid until">Действует до</dt>
+              <dd id="resultExpires">—</dd>
+            </div>
+            <div>
+              <dt data-ru="Осталось" data-en="Time left">Осталось</dt>
+              <dd id="resultLeft">—</dd>
+            </div>
+          </dl>
+          <div class="bar" aria-hidden="true"><i id="resultBar" style="width:0%"></i></div>
+        </div>
+
+        <div class="account-foot">
+          <p data-ru="Ключ хранится только в этом браузере и никуда не передаётся. Не делись им — он привязан к одной покупке."
+             data-en="The key is stored only in this browser and is never sent anywhere. Don't share it — it belongs to one purchase.">
+            Ключ хранится только в этом браузере и никуда не передаётся. Не делись им — он привязан к одной покупке.
+          </p>
+          <a class="btn btn-ghost" href="https://t.me/Yamolte" target="_blank" rel="noopener"
+             data-ru="Нет ключа? Написать в Telegram" data-en="No key? Message us on Telegram">Нет ключа? Написать в Telegram</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">VEXO</span>
+        </a>
+        <p data-ru="Приватный чит для Rust Devblog 240–282." data-en="Private cheat for Rust Devblog 240–282.">Приватный чит для Rust Devblog 240–282.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
+        <a href="index.html#pricing" data-ru="Цены" data-en="Pricing">Цены</a>
+        <a href="https://t.me/Yamolte" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> VEXO</span>
+      <span data-ru="Не связан с Facepunch Studios. Использование стороннего ПО может нарушать правила игры." data-en="Not affiliated with Facepunch Studios. Third-party software may violate the game's rules.">Не связан с Facepunch Studios. Использование стороннего ПО может нарушать правила игры.</span>
+    </div>
+  </footer>
+
+  <script src="account.js"></script>
+</body>
+</html>

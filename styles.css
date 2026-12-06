@@ -327,6 +327,8 @@ section[id]{ scroll-margin-top: 96px; }
   box-shadow: 0 8px 18px -8px rgba(77,141,255,.9);
 }
 .pricing-note{ margin-top: 24px; font-size: 13px; color: var(--muted-2); text-align: center; }
+.pricing-note a{ color: var(--accent-2); font-weight: 600; }
+.pricing-note a:hover{ color: #fff; }
 
 /* cta */
 .cta{
@@ -431,4 +433,54 @@ section[id]{ scroll-margin-top: 96px; }
   *{ animation: none !important; transition-duration: .01ms !important; }
   html{ scroll-behavior: auto; }
   .reveal{ opacity: 1; transform: none; }
+}
+
+/* ================= account / key check ================= */
+.account-page{ position: relative; z-index: 1; padding: 132px 0 clamp(60px, 8vw, 96px); }
+.account-head{ max-width: 660px; margin-bottom: 30px; }
+.account-head .eyebrow{ margin-bottom: 12px; }
+.account-head h1{ font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+.account-head h1 .accent{ color: var(--accent-2); }
+.account-head p{ margin-top: 16px; color: var(--muted); font-size: 15.5px; max-width: 540px; }
+.account-card{ max-width: 760px; padding: 26px; }
+.account-card:hover{ transform: none; box-shadow: none; }
+.key-label{ display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6f7a90; margin-bottom: 10px; }
+.key-row{ display: flex; gap: 10px; }
+.key-input{
+  flex: 1 1 auto; min-width: 0;
+  padding: 14px 16px; border-radius: 14px;
+  background: rgba(6,8,12,.75); border: 1px solid var(--line-2);
+  color: var(--text); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 14.5px; letter-spacing: .08em; text-transform: uppercase;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.key-input::placeholder{ color: #48505f; }
+.key-input:focus{ outline: none; border-color: rgba(77,141,255,.6); box-shadow: 0 0 0 3px rgba(77,141,255,.15); background: rgba(6,8,12,.95); }
+.key-help{ margin-top: 10px; font-size: 12px; color: var(--muted-2); font-family: ui-monospace, Consolas, monospace; letter-spacing: .04em; }
+.status-box{ margin-top: 18px; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.03); }
+.status-box.is-error{ color: #ffb4b4; border-color: rgba(255,90,90,.3); background: rgba(255,90,90,.07); }
+.status-box.is-loading{ color: #a9c4ff; border-color: rgba(77,141,255,.3); background: rgba(77,141,255,.08); }
+.result{ margin-top: 22px; padding: 20px; border-radius: 16px; border: 1px solid rgba(62,224,140,.22); background: linear-gradient(180deg, rgba(62,224,140,.07), rgba(62,224,140,.02)); }
+.result-top{ display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.result-chip{ font-size: 10.5px; font-weight: 700; letter-spacing: .16em; padding: 6px 11px; border-radius: 999px; color: #9dffc8; background: rgba(62,224,140,.12); border: 1px solid rgba(62,224,140,.3); }
+.result-chip.is-expired{ color: #ffb4b4; background: rgba(255,90,90,.1); border-color: rgba(255,90,90,.3); }
+.link-btn{ font-size: 12.5px; color: var(--muted); border-bottom: 1px dashed rgba(255,255,255,.18); padding: 0 0 1px; }
+.link-btn:hover{ color: #fff; }
+.result-plan{ margin-top: 12px; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.result-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 0; }
+.result-grid dt{ font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6f7a90; }
+.result-grid dd{ margin: 4px 0 0; font-size: 14.5px; color: #dfe5ef; }
+.bar{ margin-top: 16px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar i{ display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3ee08c, #6aa2ff); transition: width .5s ease; }
+.bar.is-low i{ background: linear-gradient(90deg, #ff8a5b, #ff5b5b); }
+.account-foot{ margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.account-foot p{ font-size: 12.5px; color: var(--muted-2); max-width: 420px; }
+
+@media (max-width: 620px){
+  .account-page{ padding-top: 112px; }
+  .account-card{ padding: 18px; }
+  .key-row{ flex-direction: column; }
+  .key-row .btn{ width: 100%; }
+  .result-grid{ grid-template-columns: 1fr; gap: 10px; }
+  .account-foot{ flex-direction: column; align-items: flex-start; }
 }
