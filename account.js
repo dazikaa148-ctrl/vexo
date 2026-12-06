@@ -274,6 +274,19 @@
   } catch (e) {
     /* ignore */
   }
+
+  /* ключ можно передать ссылкой: account.html?key=VEXO-... */
+  const fromUrl = new URLSearchParams(location.search).get("key");
+  if (fromUrl) {
+    savedKey = fromUrl.trim();
+    try {
+      localStorage.setItem("vexo-key", savedKey);
+    } catch (e) {
+      /* ignore */
+    }
+    history.replaceState(null, "", location.pathname);
+  }
+
   if (savedKey) {
     input.value = savedKey;
     checkKey(savedKey);

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXO — оформление доступа</title>
+  <meta name="description" content="Оформление доступа VEXO: выбери тариф, оплати и получи ключ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d12'/%3E%3Cpath d='M16 5l2.7 7.3L26 9.6l-2 7.5 6.4 2.5-6.4 4.1 2.4 7.5-7.6-2.4L16 36l-2.7-7.2-7.6 2.4 2.4-7.5L1.7 19.6 8 17.1 6 9.6l7.3 2.7L16 5z' fill='%234d8dff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="VEXO">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">VEXO</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="index.html#pricing">Цены</a>
+        <a href="account.html">Кабинет</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn btn-sm btn-primary" href="https://t.me/Yamolte" target="_blank" rel="noopener">Поддержка</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="wrap">
+      <section class="checkout-head">
+        <span class="eyebrow">Оформление</span>
+        <h1>Выбери <span class="accent">доступ</span></h1>
+        <p>Оплата картой или криптой, ключ выдаётся сразу после подтверждения.</p>
+      </section>
+
+      <ol class="steps" aria-label="Этапы">
+        <li class="step is-active" data-step="1"><b>1</b><span>Тариф</span></li>
+        <li class="step" data-step="2"><b>2</b><span>Оплата</span></li>
+        <li class="step" data-step="3"><b>3</b><span>Ключ</span></li>
+      </ol>
+
+      <div class="checkout-grid">
+        <section class="card checkout-card">
+          <h2 class="checkout-title">Тариф</h2>
+
+          <form id="orderForm" autocomplete="off">
+            <div class="plan-list" role="radiogroup" aria-label="Тариф">
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="1" />
+                <span class="plan-body">
+                  <span class="plan-name">1 день</span>
+                  <span class="plan-note">попробовать</span>
+                  <span class="plan-price">150 ₽</span>
+                </span>
+              </label>
+
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="7" />
+                <span class="plan-body">
+                  <span class="plan-name">7 дней</span>
+                  <span class="plan-note">неделя</span>
+                  <span class="plan-price">350 ₽</span>
+                </span>
+              </label>
+
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="30" checked />
+                <span class="plan-body">
+                  <span class="plan-name">30 дней</span>
+                  <span class="plan-note">оптимально</span>
+                  <span class="plan-price">560 ₽</span>
+                </span>
+              </label>
+
+              <label class="plan-opt">
+                <input type="radio" name="plan" value="0" />
+                <span class="plan-body">
+                  <span class="plan-name">Lifetime</span>
+                  <span class="plan-note">навсегда</span>
+                  <span class="plan-price">950 ₽</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="demo-box">
+              <div class="demo-head">
+                <span class="demo-chip">ДЕМО</span>
+                <span>Оплата не подключена — ключ выдаётся сразу, деньги не списываются.</span>
+              </div>
+              <label class="key-label" for="demoCode">Код демо-режима</label>
+              <input id="demoCode" class="key-input" type="text" placeholder="vexo-demo-…" spellcheck="false" />
+              <p class="key-help">Код выдаёт владелец сайта. Позже здесь появится выбор «карта / СБП / крипта».</p>
+            </div>
+
+            <button class="btn btn-primary btn-lg checkout-submit" type="submit" id="payBtn">
+              Перейти к оплате
+            </button>
+            <p class="checkout-legal">Нажимая кнопку, ты соглашаешься с правилами сервиса. Ключ персональный, возврату не подлежит.</p>
+          </form>
+        </section>
+
+        <aside class="card summary" aria-label="Заказ">
+          <h2 class="checkout-title">Заказ</h2>
+          <dl class="summary-rows">
+            <div><dt>Тариф</dt><dd id="sumPlan">30 дней</dd></div>
+            <div><dt>Доступ</dt><dd id="sumAccess">30 дней</dd></div>
+            <div><dt>Поддержка</dt><dd>24/7 в Telegram</dd></div>
+          </dl>
+          <div class="summary-total">
+            <span>Итого</span>
+            <b id="sumTotal">560 ₽</b>
+          </div>
+          <p class="summary-note">Ключ появится на этой странице и в личном кабинете.</p>
+        </aside>
+      </div>
+
+      <section class="card pay-panel" id="payPanel" hidden>
+        <div class="pay-spinner" aria-hidden="true"></div>
+        <p id="payStatus">Создаём счёт…</p>
+      </section>
+
+      <section class="card key-result" id="keyResult" hidden>
+        <div class="result-top">
+          <span class="result-chip">ГОТОВО</span>
+          <span class="order-id" id="orderId"></span>
+        </div>
+        <h2 class="checkout-title">Твой ключ</h2>
+        <div class="key-display">
+          <code id="newKey">VEXO-…</code>
+          <button class="btn btn-ghost btn-sm" type="button" id="copyBtn">Скопировать</button>
+        </div>
+        <dl class="result-grid">
+          <div><dt>Тариф</dt><dd id="resPlan">—</dd></div>
+          <div><dt>Действует до</dt><dd id="resExpires">—</dd></div>
+        </dl>
+        <div class="key-actions">
+          <a class="btn btn-primary" id="openAccount" href="account.html">Открыть в кабинете</a>
+          <a class="btn btn-ghost" href="https://t.me/Yamolte" target="_blank" rel="noopener">Вопрос в Telegram</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 1.8l2.5 6.8 7.2-2.5-4.3 6.1 6.1 4.4-7.2 1.1 1.1 7.2-5.4-4.9-5.4 4.9 1.1-7.2L.5 16.6l6.1-4.4L2.3 6.1l7.2 2.5L12 1.8z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">VEXO</span>
+        </a>
+        <p>Приватный чит для Rust Devblog 240–282.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#faq">FAQ</a>
+        <a href="account.html">Кабинет</a>
+        <a href="https://t.me/Yamolte" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> VEXO</span>
+      <span>Не связан с Facepunch Studios. Использование стороннего ПО может нарушать правила игры.</span>
+    </div>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
