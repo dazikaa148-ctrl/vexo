@@ -218,7 +218,8 @@
     const url = product.webLink || product.link;
     let opened = null;
     try {
-      opened = window.open(url, "_blank", "noopener");
+      opened = window.open(url, "_blank");
+      if (opened) opened.opener = null;
     } catch (e) {
       opened = null;
     }
