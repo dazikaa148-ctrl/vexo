@@ -94,7 +94,23 @@
               </label>
             </div>
 
-            <div class="demo-box">
+            <div class="tribute-box" id="tributeBox" hidden>
+              <div class="tribute-head">
+                <span class="tribute-chip">TRIBUTE</span>
+                <span>Оплата через Tribute: СБП, карта или Telegram Stars.</span>
+              </div>
+              <ol class="tribute-steps">
+                <li>Нажми «Оплатить в Telegram» — откроется страница оплаты Tribute.</li>
+                <li>После оплаты ключ придёт сообщением от <a id="botLink" href="https://t.me/Yamolte" target="_blank" rel="noopener">бота</a>.</li>
+                <li>Вставь ключ в <a href="account.html">личном кабинете</a> — он покажет тариф и срок.</li>
+              </ol>
+              <p class="tribute-warn">
+                Важно: перед оплатой нажми <b>Start</b> у <a id="botLink2" href="https://t.me/Yamolte" target="_blank" rel="noopener">бота</a>,
+                иначе Telegram не даст ему написать тебе первым.
+              </p>
+            </div>
+
+            <div class="demo-box" id="demoBox">
               <div class="demo-head">
                 <span class="demo-chip">ДЕМО</span>
                 <span>Оплата не подключена — ключ выдаётся сразу, деньги не списываются.</span>
@@ -122,7 +138,7 @@
             <span>Итого</span>
             <b id="sumTotal">560 ₽</b>
           </div>
-          <p class="summary-note">Ключ появится на этой странице и в личном кабинете.</p>
+          <p class="summary-note" id="summaryNote">Ключ появится на этой странице и в личном кабинете.</p>
         </aside>
       </div>
 

@@ -1,8 +1,9 @@
-/* VEXO — демо-оформление заказа */
+/* VEXO — оформление заказа (Tribute / демо) */
 (() => {
   "use strict";
 
   const API_URL = "https://vexo-rust.vercel.app/api/order";
+  const PRODUCTS_API = "https://vexo-rust.vercel.app/api/tribute-products";
   const PLANS = {
     1: { name: "1 день", access: "1 день", price: "150 ₽" },
     7: { name: "7 дней", access: "7 дней", price: "350 ₽" },
@@ -14,6 +15,8 @@
   const form = $("orderForm");
   const payBtn = $("payBtn");
   const codeInput = $("demoCode");
+  const demoBox = $("demoBox");
+  const tributeBox = $("tributeBox");
   const payPanel = $("payPanel");
   const payStatus = $("payStatus");
   const keyResult = $("keyResult");
@@ -22,6 +25,8 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   let busy = false;
+  let tributeLinks = null; // plan -> {webLink, link, name}
+  let mode = "demo";
 
   /* ---------- код демо-режима ---------- */
   const params = new URLSearchParams(location.search);
@@ -65,6 +70,44 @@
   );
   updateSummary();
 
+  /* ---------- Tribute ---------- */
+  async function loadTribute() {
+    try {
+      const r = await fetch(PRODUCTS_API, { cache: "no-store" });
+      const data = await r.json();
+      if (!data || !data.configured || !Array.isArray(data.products)) return;
+
+      const map = {};
+      for (const p of data.products) {
+        if (PLANS[p.plan] && !map[p.plan]) map[p.plan] = p;
+      }
+      if (!Object.keys(map).length) return;
+
+      tributeLinks = map;
+      mode = "tribute";
+      if (tributeBox) tributeBox.hidden = false;
+      if (demoBox) demoBox.hidden = true;
+      payBtn.textContent = "Оплатить в Telegram";
+      const note = $("summaryNote");
+      if (note) note.textContent = "После оплаты ключ придёт в Telegram от @VexoKeysBot.";
+
+      if (data.bot) {
+        const botUrl = "https://t.me/" + String(data.bot).replace(/^@/, "");
+        for (const id of ["botLink", "botLink2"]) {
+          const a = $(id);
+          if (a) {
+            a.href = botUrl;
+            a.textContent = "@" + String(data.bot).replace(/^@/, "");
+          }
+        }
+        if (note) note.textContent = "После оплаты ключ придёт в Telegram от @" + String(data.bot).replace(/^@/, "") + ".";
+      }
+    } catch (e) {
+      /* остаёмся в демо-режиме */
+    }
+  }
+  loadTribute();
+
   /* ---------- шаги ---------- */
   function setStep(n) {
     steps.forEach((el) => {
@@ -94,6 +137,7 @@
 
   async function submitOrder() {
     if (busy) return;
+    if (mode === "tribute") return submitTribute();
 
     const code = codeInput.value.trim();
     if (!code) {
@@ -161,6 +205,35 @@
 
   function wait(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function submitTribute() {
+    const plan = selectedPlan();
+    const product = tributeLinks && tributeLinks[plan];
+    if (!product) {
+      showError("Этот тариф временно недоступен. Напиши в Telegram — поможем.");
+      return;
+    }
+
+    const url = product.webLink || product.link;
+    let opened = null;
+    try {
+      opened = window.open(url, "_blank", "noopener");
+    } catch (e) {
+      opened = null;
+    }
+    if (!opened) {
+      location.href = url;
+      return;
+    }
+
+    setStep(2);
+    payPanel.hidden = false;
+    payPanel.classList.remove("is-error");
+    const spinner = payPanel.querySelector(".pay-spinner");
+    if (spinner) spinner.hidden = true;
+    payStatus.textContent =
+      "Оплата открыта в новой вкладке. После оплаты бот @VexoKeysBot пришлёт ключ — вставь его в кабинет.";
   }
 
   function showResult(data) {
