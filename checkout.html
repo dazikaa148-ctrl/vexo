@@ -42,7 +42,7 @@
       <section class="checkout-head">
         <span class="eyebrow">Оформление</span>
         <h1>Выбери <span class="accent">доступ</span></h1>
-        <p>Оплата картой или криптой, ключ выдаётся сразу после подтверждения.</p>
+        <p>Оплата в Telegram Stars — без карты и без верификации. Ключ приходит в Telegram сразу после оплаты.</p>
       </section>
 
       <ol class="steps" aria-label="Этапы">
@@ -94,34 +94,23 @@
               </label>
             </div>
 
-            <div class="tribute-box" id="tributeBox" hidden>
+            <div class="tribute-box" id="starsBox">
               <div class="tribute-head">
-                <span class="tribute-chip">TRIBUTE</span>
-                <span>Оплата через Tribute: СБП, карта или Telegram Stars.</span>
+                <span class="tribute-chip">TELEGRAM STARS</span>
+                <span>Оплата звёздами Telegram — карта и паспорт не нужны.</span>
               </div>
               <ol class="tribute-steps">
-                <li>Нажми «Оплатить в Telegram» — откроется страница оплаты Tribute.</li>
-                <li>После оплаты ключ придёт сообщением от <a id="botLink" href="https://t.me/Yamolte" target="_blank" rel="noopener">бота</a>.</li>
-                <li>Вставь ключ в <a href="account.html">личном кабинете</a> — он покажет тариф и срок.</li>
+                <li>Нажми «Оплатить Stars» — откроется <a href="https://t.me/VEXO266bot" target="_blank" rel="noopener">@VEXO266bot</a> со счётом.</li>
+                <li>Подтверди оплату в Telegram. К оплате: <b id="starsPrice">507 ⭐</b>.</li>
+                <li>Ключ придёт в этот же чат от бота. Вставь его в <a href="account.html">личном кабинете</a>.</li>
               </ol>
               <p class="tribute-warn">
-                Важно: перед оплатой нажми <b>Start</b> у <a id="botLink2" href="https://t.me/Yamolte" target="_blank" rel="noopener">бота</a>,
-                иначе Telegram не даст ему написать тебе первым.
+                Если бот ещё не открывался — нажми <b>Start</b>, иначе он не сможет прислать счёт и ключ.
               </p>
             </div>
 
-            <div class="demo-box" id="demoBox">
-              <div class="demo-head">
-                <span class="demo-chip">ДЕМО</span>
-                <span>Оплата не подключена — ключ выдаётся сразу, деньги не списываются.</span>
-              </div>
-              <label class="key-label" for="demoCode">Код демо-режима</label>
-              <input id="demoCode" class="key-input" type="text" placeholder="vexo-demo-…" spellcheck="false" />
-              <p class="key-help">Код выдаёт владелец сайта. Позже здесь появится выбор «карта / СБП / крипта».</p>
-            </div>
-
             <button class="btn btn-primary btn-lg checkout-submit" type="submit" id="payBtn">
-              Перейти к оплате
+              Оплатить Stars
             </button>
             <p class="checkout-legal">Нажимая кнопку, ты соглашаешься с правилами сервиса. Ключ персональный, возврату не подлежит.</p>
           </form>
@@ -136,35 +125,15 @@
           </dl>
           <div class="summary-total">
             <span>Итого</span>
-            <b id="sumTotal">560 ₽</b>
+            <b id="sumTotal">560 ₽ / 507 ⭐</b>
           </div>
-          <p class="summary-note" id="summaryNote">Ключ появится на этой странице и в личном кабинете.</p>
+          <p class="summary-note" id="summaryNote">Оплата Stars. Ключ придёт в Telegram от @VEXO266bot.</p>
         </aside>
       </div>
 
       <section class="card pay-panel" id="payPanel" hidden>
         <div class="pay-spinner" aria-hidden="true"></div>
-        <p id="payStatus">Создаём счёт…</p>
-      </section>
-
-      <section class="card key-result" id="keyResult" hidden>
-        <div class="result-top">
-          <span class="result-chip">ГОТОВО</span>
-          <span class="order-id" id="orderId"></span>
-        </div>
-        <h2 class="checkout-title">Твой ключ</h2>
-        <div class="key-display">
-          <code id="newKey">VEXO-…</code>
-          <button class="btn btn-ghost btn-sm" type="button" id="copyBtn">Скопировать</button>
-        </div>
-        <dl class="result-grid">
-          <div><dt>Тариф</dt><dd id="resPlan">—</dd></div>
-          <div><dt>Действует до</dt><dd id="resExpires">—</dd></div>
-        </dl>
-        <div class="key-actions">
-          <a class="btn btn-primary" id="openAccount" href="account.html">Открыть в кабинете</a>
-          <a class="btn btn-ghost" href="https://t.me/Yamolte" target="_blank" rel="noopener">Вопрос в Telegram</a>
-        </div>
+        <p id="payStatus">Открываю Telegram…</p>
       </section>
     </div>
   </main>
